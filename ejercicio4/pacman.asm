@@ -1,0 +1,171 @@
+;Dibujo (50x30 chars)
+CUADRO MACRO XI,YI,XF,YF,COLOR 
+MOV AX, 0600H ;
+MOV BH, COLOR ; COLOR DE FONDO Y LETRA
+
+MOV CH, YI ; Y INICIAL
+MOV CL, XI ; X INICIAL
+MOV DH, YF ; Y FINAL
+MOV DL, XF ; X FINAL
+INT 10H
+ENDM 
+
+INT 10h
+
+cuadro 0,0,114,42,6 ; Fondo de color griz.
+
+
+; Linea negra Contorno y Ojo
+cuadro 7,1,9,1,00000000B 
+cuadro 5,2,6,2,00000000B
+cuadro 10,2,11,2,00000000B
+cuadro 4,3,4,3,00000000B
+cuadro 12,3,12,3,00000000B
+cuadro 3,4,3,4,00000000B  
+cuadro 13,4,13,4,00000000B 
+cuadro 2,5,2,6,00000000B
+cuadro 1,7,1,9,00000000B 
+cuadro 2,10,2,11,00000000B  
+cuadro 3,12,3,12,00000000B 
+cuadro 4,13,4,13,00000000B 
+cuadro 5,14,6,14,00000000B  
+cuadro 5,2,6,2,00000000B
+cuadro 7,15,9,15,00000000B  
+cuadro 10,14,11,14,00000000B  
+cuadro 12,13,12,13,00000000B 
+cuadro 13,12,13,12,00000000B  
+cuadro 14,11,14,11,00000000B
+cuadro 12,10,13,10,00000000B 
+cuadro 9,9,11,9,00000000B  
+cuadro 7,8,8,8,00000000B 
+cuadro 8,5,8,5,00000000B
+cuadro 9,7,11,7,00000000B
+cuadro 12,6,13,6,00000000B 
+cuadro 14,5,14,5,00000000B
+ 
+;Color Pacman(Relleno)
+cuadro 7,2,9,2,11101111B 
+cuadro 5,3,11,3,11101111B
+cuadro 4,4,12,4,11101111B
+cuadro 3,5,7,5,11101111B    
+cuadro 9,5,13,5,11101111B  
+cuadro 3,6,11,6,11101111B   
+cuadro 2,7,8,7,11101111B   
+cuadro 2,8,6,8,11101111B
+cuadro 2,9,8,9,11101111B 
+cuadro 3,10,11,10,11101111B  
+cuadro 3,11,13,11,11101111B  
+cuadro 4,12,12,12,11101111B 
+cuadro 5,13,11,13,11101111B 
+cuadro 7,14,9,14,11101111B 
+
+;Contorno fantasma(Color)
+cuadro 34,1,37,1,11010000B
+cuadro 32,2,39,2,11010000B
+cuadro 31,3,40,3,11010000B
+cuadro 30,4,41,6,11010000B
+cuadro 29,7,42,12,11010000B
+;Pie1
+cuadro 29,13,32,13,11010000B
+cuadro 30,14,31,14,11010000B
+;Pie2
+cuadro 34,13,37,13,11010000B
+cuadro 35,14,36,14,11010000B
+;Pie3
+cuadro 39,13,42,13,11010000B
+cuadro 40,14,41,14,11010000B
+;Ojo1
+cuadro 33,4,34,4,11110000B
+cuadro 32,5,35,5,11110000B
+cuadro 32,6,33,7,10010000B
+cuadro 34,6,35,7,11110000B
+cuadro 33,8,34,8,11110000B
+;Ojo2
+cuadro 39,4,40,4,11110000B
+cuadro 38,5,41,5,11110000B
+cuadro 38,6,39,7,10010000B
+cuadro 40,6,41,7,11110000B
+cuadro 39,8,40,8,11110000B
+
+ 
+
+;Contorno fantasma2(Color)
+cuadro 34,18,37,18,01000000B
+cuadro 32,19,39,19,01000000B
+cuadro 31,20,40,20,01000000B
+cuadro 30,21,41,23,01000000B
+cuadro 29,24,42,29,01000000B
+ 
+;Pie1
+cuadro 29,30,32,30,01000000B
+cuadro 30,31,31,31,01000000B
+;Pie2
+cuadro 34,30,37,30,01000000B
+cuadro 35,31,36,31,01000000B
+;Pie3
+cuadro 39,30,42,30,01000000B
+cuadro 40,31,41,31,01000000B
+;Ojo1
+cuadro 33,21,34,21,11110000B
+cuadro 32,22,35,22,11110000B
+cuadro 32,23,35,24,11110000B
+cuadro 33,25,34,25,11110000B
+cuadro 32,22,33,23,10010000B
+;Ojo2
+cuadro 39,21,40,21,11110000B
+cuadro 38,22,41,22,11110000B
+cuadro 38,23,41,24,11110000B
+cuadro 39,25,40,25,11110000B
+cuadro 38,22,39,23,10010000B 
+
+
+                  
+;Contorno fantasma3(Color)
+cuadro 7,18,10,18,10110000B
+cuadro 5,19,12,19,10110000B
+cuadro 4,20,13,20,10110000B
+cuadro 3,21,14,23,10110000B
+cuadro 2,24,15,29,10110000B
+ 
+;Pie1
+cuadro 2,30,5,30,10110000B
+cuadro 3,31,4,31,10110000B
+;Pie2
+cuadro 7,30,10,30,10110000B
+cuadro 8,31,9,31,10110000B
+;Pie3
+cuadro 12,30,15,30,10110000B
+cuadro 13,31,14,31,10110000B
+;Ojo1
+cuadro 6,21,7,21,11110000B
+cuadro 5,22,8,22,11110000B
+cuadro 5,23,8,24,11110000B
+cuadro 6,25,7,25,11110000B
+cuadro 6,21,7,22,10010000B
+;Ojo2
+cuadro 12,21,13,21,11110000B
+cuadro 11,22,14,22,11110000B
+cuadro 11,23,14,24,11110000B
+cuadro 12,25,13,25,11110000B
+cuadro 12,21,13,22,10010000B
+
+;Alimento Pacman
+
+cuadro 22,6,22,6,10100000B
+cuadro 21,7,23,7,11000000B
+cuadro 20,8,24,8,11000000B
+cuadro 21,9,23,9,11000000B 
+cuadro 22,10,22,10,11000000B
+
+;Titulo
+
+
+
+
+
+
+
+
+
+
+

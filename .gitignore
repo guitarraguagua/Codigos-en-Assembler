@@ -1,0 +1,14 @@
+# Assembly files
+*.o
+*.obj
+*.lst
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

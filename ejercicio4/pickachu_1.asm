@@ -1,0 +1,219 @@
+;Dibujo (50x30 chars)
+org 100h
+; EL DIBUJO ES DE 50X30 ,
+;POR LO EJECUTAMOS 2 VECES EL SINGLE STEP  
+;AGRANDAMOS LA PANTALLA A 50X30 Y LE DAMOS RUN 
+ 
+;Macro                                                           
+CUADRO MACRO XI,YI,XF,YF,COLOR 
+MOV AX, 0600H ; 16 Colores
+MOV BH, COLOR ; COLOR DE FONDO Y LETRA
+
+MOV CH, YI ; Y INICIO
+MOV CL, XI ; X INICIO
+MOV DH, YF ; Y FIN
+MOV DL, XF ; X FIN
+INT 10H
+ENDM 
+
+INT 10h
+;Color de Fondo.
+cuadro 0,0,200,200,10110001B
+;Nube
+cuadro 51,12,54,12,11110001B
+cuadro 50,13,54,13,11110001B
+cuadro 49,14,54,14,11110001B
+cuadro 51,15,54,15,11110001B
+cuadro 54,11,54,11,11110001B
+
+;Camisa
+cuadro 0,24,11,24,00110001B
+cuadro 0,24,40,24,00110001B
+
+;Largo
+cuadro 0,24,40,30,00110001B
+
+;lineanegras2
+cuadro 28,23,38,23,00000001B
+cuadro 38,24,40,24,00000001B
+cuadro 41,24,41,30,00000001B
+
+;lineanegra1
+cuadro 2,23,11,23,00000001B
+cuadro 0,24,2,24,00000001B
+;borde
+cuadro 19,24,19,27,00000001B
+cuadro 20,28,20,30,00000001B
+;Insignia
+cuadro 24,26,27,28,11100001B
+cuadro 25,27,26,27,1110000B
+;color
+cuadro 8,24,11,24,01110001B
+cuadro 27,24,30,24,01110001B
+cuadro 10,27,13,27,01110001B
+cuadro 0,26,0,28,01110001B
+cuadro 40,26,40,28,01110001B
+
+
+
+
+
+
+
+;Contorno del dibujo
+cuadro 2,3,2,6,00000001B
+cuadro 3,3,3,8,00000001B 
+cuadro 5,4,5,4,00000001B
+cuadro 4,4,4,10,00000001B
+cuadro 5,5,5,5,00000001B
+cuadro 6,6,7,6,00000001B
+cuadro 8,7,8,7,00000001B
+cuadro 9,8,10,8,00000001B
+cuadro 11,9,11,9,00000001B
+cuadro 12,10,13,10,00000001B
+cuadro 5,11,5,11,00000001B
+cuadro 6,12,6,12,00000001B
+cuadro 7,13,7,14,00000001B
+cuadro 6,15,6,17,00000001B
+cuadro 5,18,5,19,00000001B
+cuadro 6,20,6,20,00000001B 
+cuadro 7,21,7,21,00000001B
+cuadro 8,22,9,22,00000001B
+cuadro 10,23,12,23,00000001B
+cuadro 13,24,26,24,00000001B
+cuadro 27,23,29,23,00000001B
+cuadro 30,22,31,22,00000001B
+cuadro 32,21,32,21,00000001B
+cuadro 33,20,33,20,00000001B
+cuadro 34,18,34,19,00000001B
+cuadro 33,15,33,17,00000001B
+cuadro 32,13,32,14,00000001B
+cuadro 31,12,31,12,00000001B
+cuadro 33,12,33,12,00000001B
+cuadro 34,11,34,11,00000001B
+cuadro 35,4,35,10,00000001B
+cuadro 36,3,36,8,00000001B
+cuadro 37,3,37,6,00000001B
+cuadro 34,4,34,4,00000001B
+cuadro 33,5,33,5,00000001B
+cuadro 31,6,32,6,00000001B
+cuadro 30,7,30,7,00000001B
+cuadro 28,8,29,8,00000001B
+cuadro 27,9,27,9,00000001B
+cuadro 25,10,26,10,00000001B
+cuadro 14,9,24,9,00000001B
+cuadro 14,10,24,10,00000001B
+
+;Sombrero
+cuadro 14,6,14,8,00000001B 
+cuadro 15,4,15,5,00000001B
+cuadro 24,6,24,8,00000001B
+cuadro 23,4,23,5,00000001B
+cuadro 16,3,16,3,00000001B
+cuadro 17,2,21,2,00000001B
+cuadro 22,3,22,3,00000001B
+cuadro 19,2,19,2,11110001B
+ 
+;Color sombrero
+cuadro 14,9,24,9,00000001B
+cuadro 15,9,23,9,01000001B
+cuadro 15,8,23,8,01000001B 
+cuadro 15,7,23,7,00000001B 
+cuadro 15,6,23,6,01000001B
+cuadro 16,5,22,5,01000001B
+cuadro 16,4,22,4,01000001B 
+cuadro 17,3,21,3,01000001B
+
+;Coloreando oreja dere
+cuadro 6,11,33,11,11100001B
+cuadro 32,12,32,12,11100001B
+cuadro 27,10,34,10,11100001B
+cuadro 28,9,34,9,11100001B
+cuadro 30,8,34,8,11100001B
+cuadro 31,7,34,7,11100001B
+cuadro 33,6,34,6,11100001B
+cuadro 34,5,34,5,11100001B
+;Coloreando oreja izq
+cuadro 5,10,11,10,11100001B
+cuadro 5,9,10,9,11100001B
+cuadro 5,8,8,8,11100001B
+cuadro 5,7,7,7,11100001B
+cuadro 5,6,5,6,11100001B
+;colorear cara
+cuadro 7,12,30,12,11100001B
+cuadro 8,13,31,13,11100001B
+cuadro 8,14,31,14,11100001B
+cuadro 7,15,32,17,11100001B
+cuadro 6,18,33,19,11100001B
+cuadro 7,20,32,20,11100001B
+cuadro 8,21,31,21,11100001B
+cuadro 10,22,29,22,11100001B
+cuadro 13,23,26,23,11100001B
+                             
+;Ojo1 
+cuadro 11,14,12,17,00000001B
+cuadro 10,15,10,16,00000001B 
+cuadro 13,15,13,16,00000001B
+
+;Color
+cuadro 11,15,11,15,11110001B  
+
+;Ojo2               
+cuadro 27,14,28,17,00000001B
+cuadro 26,15,26,16,00000001B 
+cuadro 29,15,29,16,00000001B 
+
+;Color
+cuadro 27,15,27,15,11110001B 
+   
+;Nariz                 
+cuadro 19,17,20,17,00000001B 
+  
+;Boca
+cuadro 19,19,20,22,00000001B
+cuadro 18,17,21,17,00000001B 
+cuadro 18,20,18,21,00000001B
+cuadro 21,20,21,21,00000001B
+cuadro 17,19,17,19,00000001B
+cuadro 22,19,22,19,00000001B
+cuadro 19,20,20,21,01000001B 
+
+;Mejilla1
+cuadro 9,18,10,20,01000001B
+cuadro 8,19,8,19,01000001B
+cuadro 11,19,11,19,01000001B
+
+;Mejilla2
+cuadro 29,18,30,20,01000001B
+cuadro 28,19,28,19,01000001B
+cuadro 31,19,31,19,01000001B
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                           
