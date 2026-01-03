@@ -9,7 +9,7 @@ Colección de ejercicios y programas desarrollados en lenguaje ensamblador (Asse
 - **Ejercicio 3**: `Gato.asm` - Implementación del juego del gato
 - **Ejercicio 4**: Múltiples programas:
   - `dibujomessi.asm` - Dibujo ASCII de Messi
-  - `pacman.asm` - Juego Pac-Man
+  - `pacman.asm` - Dibujo ASCII Pac-Man
   - `pickachu_1.asm` - Dibujo ASCII de Pikachu
 
 ## Descripción
